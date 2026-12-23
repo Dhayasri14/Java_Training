@@ -1,0 +1,116 @@
+1.
+import java.util.Scanner;
+
+class SwapThree {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter three numbers: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        System.out.println("Before swapping: a = " + a + ", b = " + b + ", c = " + c);
+
+        a = a + b + c;
+        b = a - (b + c);
+        c = a - (b + c);
+        a = a - (b + c);
+
+        System.out.println("After swapping: a = " + a + ", b = " + b + ", c = " + c);
+
+        sc.close();
+    }
+}
+
+
+2.
+import java.util.Scanner;
+
+class ReverseNumber {
+
+    static int reverse(int n, int rev) {
+        if (n == 0)
+            return rev;
+
+        return reverse(n / 10, rev * 10 + n % 10);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        System.out.println("Reversed number = " + reverse(n, 0));
+
+        sc.close();
+    }
+}
+
+
+3.
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double celsius, kelvin, fahrenheit;
+
+        System.out.print("Enter Celsius temperature: ");
+        celsius = sc.nextDouble();
+
+        kelvin = celsius + 273.15;
+        fahrenheit = celsius * 1.80 + 32.00;
+
+        double[] ans = {kelvin, fahrenheit};
+
+        System.out.println("[" + ans[0] + ", " + ans[1] + "]");
+
+        sc.close();
+    }
+}
+
+
+4.bulb
+class Solution {
+    public int bulbSwitch(int n) {
+        return(int)Math.sqrt(n);
+        
+    }
+}
+
+5.season
+import java.util.Scanner;
+class prg1{
+  public static void main(String args[]){
+  Scanner sc=new Scanner(System.in);
+  System.out.println("Enter the month:");
+  String s=sc.next();
+  switch(s){
+    case "dec":
+    case "jan":
+    case "feb" :   
+     System.out.println("winter season");
+     break;
+    case "mar":
+    case "apr":
+    case "may":
+     System.out.println("summer season");
+     break;
+    case "jun":
+    case "july":
+    case "aug":
+     System.out.println("rainy season");
+     break;
+    case "sept":
+    case "oct":
+    case "nov":
+     System.out.println("monsoon season");
+     break;
+    default:   
+      System.out.println("Invalid month");
+  sc.close();
+  }
+} }
