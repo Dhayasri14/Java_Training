@@ -1,0 +1,91 @@
+1.class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+}
+}
+
+2.import java.util.*;
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Client extends Manager
+    {
+        public void displayClient(){
+          System.out.println("Client Address") ;
+        }
+    }
+class Main
+{
+public static void main(String args[])
+{
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+}
+}
+
+3.import java.util.*;
+class Emp
+{
+public void displayEmp()
+{
+System.out.println("From Emp");
+}
+}
+class Manager extends Emp
+{
+public void displayMan()
+{
+System.out.println("From Manager");
+}
+}
+class Client extends Manager
+    {
+        public void displayClient(){
+          System.out.println("Client Address") ;
+        }
+    }
+class Location extends Manager{
+  public void displayLocation(){
+     System.out.println("Client Address") ;
+  }
+} 
+class Main
+{
+public static void main(String args[])
+{
+Manager m=new Manager();
+m.displayEmp();
+m.displayMan();
+m.displayclient();
+}
+}

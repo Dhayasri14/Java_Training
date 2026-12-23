@@ -1,0 +1,216 @@
+1.interface Calculation{
+  int salcal(int sal);
+}
+class Emp implements Calculation{
+  public int salcal(int sal){
+    return sal+(sal*50/100);
+  }
+}
+class Manager implements Calculation{
+  public int salcal(int sal){
+    return sal+(sal*20/100);
+  }
+}
+public class Main {
+    public static void main(String[] args) {
+      Calculation c;
+      Emp e=new Emp();
+      Manager m=new Manager();
+      c=e;
+      System.out.println("Salary:"+c.salcal(30000));
+      c=m;
+      System.out.println("\nEmp Salary:"+c.salcal(30000));
+    }
+}
+
+output:
+Salary:45000
+
+Emp Salary:36000
+
+2.class student
+{
+int rollnumber;
+void getnumber(int n)
+{
+rollnumber=n;
+}
+void putnumber()
+{
+System.out.println("Roll Number : "+rollnumber);
+}
+}
+class Test extends student
+{
+float part1,part2;
+void getmarks(float m1,float m2)
+{
+part1=m1;
+part2=m2;
+}
+void putmarks()
+{
+System.out.println("Mark obtained");
+System.out.println("Part 1 = "+part1);
+System.out.println("Part 2 = "+part2);
+}
+}
+interface Sports
+{
+float sportwt=6.0F;
+//void putwt();
+}
+class Result extends Test implements Sports
+{
+float total;
+public void putwt()
+{
+System.out.println("Sport Wt = "+sportwt);
+}
+void display()
+{
+total=part1+part2+sportwt;
+putnumber();
+putmarks();
+putwt();
+System.out.println("Total Score = "+total);
+}
+}
+
+class Main
+{
+public static void main(String  args[])
+{
+Result stu1=new Result();
+stu1.getnumber(1234);
+stu1.getmarks(27.5F,33.0F);
+stu1.display();
+}
+}
+
+Output:
+Roll Number : 1234
+Mark obtained
+Part 1 = 27.5
+Part 2 = 33.0
+Sport Wt = 6.0
+Total Score = 66.5
+//error cause instead of main we put interface2 then it gives as the abstract error
+
+3.
+interface Addition {
+    int sum(int a, int b);
+}
+interface Subtraction {
+    int sub(int a, int b);
+}
+class Emp implements Addition, Subtraction 
+{
+    public int sum(int a, int b) {
+        return a + b;
+    }
+    public int sub(int a, int b) {
+        return a - b;
+    }
+}
+class Manager implements Addition, Subtraction {
+public int sum(int a, int b) {
+        return a + b + 500;
+    }
+    public int sub(int a, int b) {
+        return a - b - 200;
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Addition a;
+        Subtraction b;
+        Emp e = new Emp();
+        Manager m = new Manager();
+        a = e;
+        b = e;
+        System.out.println("Emp sum: " + a.sum(15, 30));
+        System.out.println("Emp sub: " + b.sub(60, 48));
+        a = m;
+        b = m;
+        System.out.println("Manager sum: " + a.sum(14, 36));
+        System.out.println("Manager sub: " + b.sub(45, 34));
+    }
+}
+
+Output:
+Emp sum: 45
+Emp sub: 12
+Manager sum: 550
+Manager sub: -189
+
+4.@FunctionalInterface
+interface print {
+    public int meth(int a);
+}
+
+class Main {
+    public static void main(String[] args) {
+        print p=(num)->num+10;
+        System.out.println("Ans: " + p.meth(10));
+    }
+}
+
+Output:
+Ans:20
+
+5.@FunctionalInterface
+interface StringConcate {
+    public String con(String a,String b);
+}
+class MyClass1{
+  void display(){
+    StringConcate s=(s1,s2)->s1+s2;
+    System.out.println("Ans:" +s.con("Hello...","World"));
+  }
+}
+class MyClass2{
+  void display(){
+  StringConcate s=(s1,s2)-> "Mr." +s1+s2;
+  System.out.println("Ans:" +s.con("Hello...","World"));
+}
+}
+class Main {
+    public static void main(String[] args) {
+        MyClass1 m1=new MyClass1();
+        MyClass2 m2=new MyClass2();
+        m1.display();
+        m2.display();
+    }
+}
+
+Output:
+Ans:Hello...World
+Ans:Mr.Hello...World
+
+6.@FunctionalInterface
+interface Test{
+  void meth(); //method declaration
+  default void meth1() //default method implementation
+  {
+    System.out.println("From default method");
+  }
+}
+class Emp implements Test{
+  public void meth(){
+    System.out.println("From interface method");
+  }
+}
+class Main {
+    public static void main(String[] args) {
+      Test t;
+      Emp e=new Emp();
+      t=e;
+      t.meth();
+      t.meth1();
+    }
+}
+
+Output:
+From interface method
+From default method

@@ -1,0 +1,234 @@
+1. import java.util.Arrays;
+class Main {
+    public static void main(String[] args) {
+        int arr[]={10,20,30,40,50};
+        Arrays.stream(arr).forEach(System.out::println);
+    }
+}
+//::SCOPE RESOLUTIOMN OPERATOR IS ALWAYS USED FOR METHOD NAME.
+
+2.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,50).toArray();
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+3.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,50).toArray();
+        int res[]=Arrays.stream(arr).filter(n->n%2==0).toArray();//FOR EVEN NUMBER
+System.out.println(Arrays.toString(res));
+    }
+}
+//FOR ODD NUMBER
+int res[]=Arrays.stream(arr).filter(n->n%2==1).toArray();
+
+4.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,10).toArray();
+ int sum=Arrays.stream(arr).sum();
+System.out.println("Sum is:"+sum);
+    }
+}
+
+5.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]=IntStream.range(1,10).toArray();
+ int sum=Arrays.stream(arr).sum();
+System.out.println("Sum is:"+sum);
+int max=Arrays.stream(arr).max().getAsInt();
+ System.out.println("Max is:"+max);//alter" System.out.println("Max is:"+Arrays.stream(IntStream.range(1,50).toArray()).max().getAsInt());"
+    }
+}
+
+6.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]={2,3,4,5,6};
+Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+    }
+}
+//map used to transform each element into a new value
+
+7.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]={50,10,4,36,6};
+Arrays.stream(arr).filter(n->n>=10).forEach(e->System.out.print(e+" "));
+    }
+}
+//map used to transform each element into a new value
+
+8.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]={-50,10,-4,-36,6};
+Arrays.stream(arr).map(n->Math.abs(n)).forEach(e->System.out.print(e+" "));
+    }
+}
+//map used to transform each element into a new value
+
+
+9.import java.util.Arrays;
+import java.util.stream.IntStream;
+class Main {
+    public static void main(String[] args) {
+        int arr[]={50,10,4,36,6};
+Arrays.stream(arr).distinct().forEach(e->System.out.print(e+" "));
+    }
+}
+
+10.class Emp {
+    void display() {
+        System.out.println("From Method");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();
+        e.display();
+    }
+}
+
+11.class Emp {
+    int eno,sal;
+    String ename;
+    void input(int e,int s,String na){
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display() {
+        System.out.println("Emp no:"+eno);
+         System.out.println("Emp sal:"+sal);
+        System.out.println("Emp Name:"+ename);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Emp e = new Emp();
+        e.input(4001,200000,"surya");
+        e.display();
+    }
+}
+
+12.
+import java.util.Scanner;
+
+class Emp {
+    int eno, sal;
+    String ename;
+
+    void input(int e, int s, String na) {
+        eno = e;
+        sal = s;
+        ename = na;
+    }
+
+    void display() {
+        System.out.println("Emp no: " + eno);
+        System.out.println("Emp sal: " + sal);
+        System.out.println("Emp Name: " + ename);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter No: ");
+        int no = sc.nextInt();
+        sc.nextLine();
+
+        Emp e[] = new Emp[no];
+
+        for (int i = 0; i < no; i++) {
+
+            System.out.print("Enter Name: ");
+            String na = sc.nextLine();
+
+            System.out.print("Enter Regno: ");
+            int r = sc.nextInt();
+
+            System.out.print("Enter Salary: ");
+            int s = sc.nextInt();
+            sc.nextLine();
+
+            e[i] = new Emp();
+            e[i].input(r, s, na);
+        }
+
+        System.out.println("\nEmployee Details:");
+
+        for (int i = 0; i < no; i++) {
+            e[i].display();
+        }
+
+        sc.close();
+    }
+}
+
+13.import java.util.Scanner;
+class Emp // Emp - name of class
+{
+int eno,sal; // instance variable
+String ename,edept; // instance variable
+void input(int eno,int sal,String ename,String edept)
+{
+this.eno=eno; // this refers current object
+this.sal=sal;
+this.ename=ename;
+this.edept=edept;
+} 
+void display()
+{
+System.out.println("Emp No : " + eno);
+System.out.println("Emp Sal : " + sal);
+System.out.println("Emp Name : " + ename);
+System.out.println("Emp department : " + edept);
+}
+} 
+
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+Emp e=new Emp();
+System.out.print("Enter Name :");
+String na=sc.nextLine();
+System.out.print("Enter Regno :");
+int r=sc.nextInt();
+sc.nextLine();
+ System.out.print("Enter department :");  
+ String de=sc.nextLine();
+System.out.print("Enter Salary :");
+int s=sc.nextInt();
+e.input(r,s,na,de);
+e.display();
+  
+}}
+
+14.class Main{
+    public static void main(String args[]){
+        String s="NGP";
+        System.out.println(s);
+        s.concat("Coimbatore");
+        System.out.println(s);
+    }
+}

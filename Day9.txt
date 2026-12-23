@@ -1,0 +1,252 @@
+1.import java.util.*;
+class Emp{
+    
+}
+class Main{
+    public static void main(String args[]){
+        Emp e=new Emp();
+        System.out.println(e);
+        Emp e1=new Emp();
+        System.out.println(e1);
+    }
+}
+
+2. import java.util.*;
+class Emp{
+   int empno=1000;
+   String ename="XYZ" ;
+}
+class Main{
+    public static void main(String args[]){ 
+      Emp e=new Emp();
+      System.out.println(e);
+      System.out.println(e.empno);
+      System.out.println(e.ename);
+        System.out.println(e);
+        System.out.println(new Emp().empno);
+        System.out.println(new Emp().ename);
+        System.out.println(new Emp());
+        System.out.println(new Emp());
+    }
+}
+
+3.import java.util.*;
+class Emp{
+   int empno;//instance variable
+   String ename;//instance variable
+   public Emp()// default constructor
+   { 
+    System.out.println("From Default constructor");
+   }
+   public Emp(int empno,String ename){
+    this.empno=empno;
+    this.ename=ename;
+}
+void display(){
+   System.out.println(empno);
+   System.out.println(ename);
+}
+}
+class Main{
+    public static void main(String args[]){ 
+      Emp e=new Emp();
+      e=new Emp(1000,"dhaya");
+     e.display();
+        
+    }
+}
+
+4.import java.util.*;
+class Main{
+   static int i=100;
+   static void meth(){
+    System.out.println("i is:"+i);
+   }
+    static {
+       System.out.println("Static block");
+    }
+    public static void main(String args[]){
+      meth();
+    }
+}
+
+5. import java.util.*;
+class Main{
+   static int i;
+ public static void main(String args[]){
+    System.out.println("Default i value:"+i);
+   }
+    
+    }
+
+6.import java.util.*;
+class Emp{
+   int eno;//instance variable
+   String ename;//instance variable
+   public Emp()// default constructor
+   { 
+    this(1000,"xyz");
+    System.out.println("From Default constructor");
+   }
+   public Emp(int empno,String ename)//step 4
+   {
+    this(2000000);
+    this.eno=eno;
+    this.ename=ename;
+ }
+public Emp(int sal)
+{
+   System.out.println("Emp No:"+eno);//step 6
+   System.out.println("Emp Name:"+ename);
+   System.out.println("Salary:"+sal);
+}
+}
+class Main{
+    public static void main(String args[]){ 
+      Emp e=new Emp();
+        
+    }
+}
+
+7.import java.util.*;
+class Emp{
+   int eno;//instance variable
+   String ename;//instance variable
+   public Emp()// default constructor
+   { 
+    this(1000,"xyz");
+    System.out.println("From Default constructor");
+   }
+   public Emp(int empno,String ename)//step 4
+   {
+    this(2000000);
+    System.out.println("Emp No:"+eno);//step 6
+   System.out.println("Emp Name:"+ename);//step 7
+    this.eno=eno;
+    this.ename=ename;
+ }
+public Emp(int sal)
+{
+   System.out.println("Salary:"+sal);
+}
+}
+class Main{
+    public static void main(String args[]){ 
+      Emp e=new Emp();
+        
+    }
+}
+
+
+8.
+import java.util.*;
+
+class ATM
+{
+    static int p;
+
+    public ATM()
+    {
+        System.out.print("Welcome Your Name .... ");
+    }
+
+    public ATM(int p)
+    {
+        ATM.p = p;
+    }
+
+    public ATM(int Amt, char T)
+    {
+        if(T == 'W')
+        {
+            if(ATM.p >= Amt && Amt > 0)
+            {
+                ATM.p = ATM.p - Amt;
+                System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+            }
+            else
+            {
+                System.out.println("Insufficient balance");
+                System.out.println("Available balance is: " + ATM.p);
+            }
+        }
+        else if(T == 'D')
+        {
+            if(Amt > 0)
+            {
+                ATM.p = ATM.p + Amt;
+                System.out.println("You have Deposited: " + Amt + " Rs/-");
+            }
+            else
+            {
+                System.out.println("Invalid Deposit Amount");
+            }
+        }
+    }
+
+    public ATM(char T)
+    {
+        System.out.println("Balance Amount is : " + ATM.p);
+    }
+}
+
+class AtmConstructor
+{
+    static ATM d;
+    static int n, P = 0;
+    static Scanner sc = new Scanner(System.in);
+
+    static void options()
+    {
+        System.out.println("\nSelect One Option:");
+        System.out.println("1. Deposit");
+        System.out.println("2. Withdraw");
+        System.out.println("3. Balance");
+        System.out.println("4. Quit");
+
+        n = sc.nextInt();
+
+        if(n == 1)
+        {
+            System.out.print("Enter Amount to Deposit: ");
+            P = sc.nextInt();
+            d = new ATM(P, 'D');
+            options();
+        }
+        else if(n == 2)
+        {
+            System.out.print("Enter Amount to Withdraw: ");
+            P = sc.nextInt();
+            d = new ATM(P, 'W');
+            options();
+        }
+        else if(n == 3)
+        {
+            d = new ATM('B');
+            options();
+        }
+        else if(n == 4)
+        {
+            System.out.println("Thank You!");
+            System.exit(0);
+        }
+        else
+        {
+            System.out.println("Invalid Option");
+            options();
+        }
+    }
+
+    public static void main(String args[])
+    {
+        d = new ATM();
+
+        System.out.print("\nEnter Principal Amount: ");
+        P = sc.nextInt();
+
+        d = new ATM(P);
+
+        options();
+    }
+}
+
